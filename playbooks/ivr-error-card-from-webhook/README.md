@@ -1,14 +1,14 @@
 # Send a Webex card from a Contact Center webhook
 
-This is the second alerting option for the [IVR error notification demo](../). Webex Contact Center sends a `flow:error` event to this Node.js listener. The listener verifies the event and posts an Adaptive Card to a Webex space. When the event has a Flow Designer debug URL, the card includes **Open Debug**. The event already carries the executing version ID and debug URL for the affected interaction. [Webex CC flow error event](https://developer.webex.com/webex-contact-center/docs/api/guides/webhooks-cc)
+Webex Contact Center sends a `flow:error` event to this Node.js listener. The listener verifies the event and posts an Adaptive Card to a Webex space. When the event has a Flow Designer debug URL, the card includes **Open Debug**. The event already carries the executing version ID and debug URL for the affected interaction. [Webex CC flow error event](https://developer.webex.com/webex-contact-center/docs/api/guides/webhooks-cc)
 
-![Lab Webex alert card with call details and the Open Debug button](../images/webex-alert-card.png)
+![Lab Webex alert card with call details and the Open Debug button](../ivr-error-card-from-flow/images/webex-alert-card.png)
 
-*Lab example from option 1, showing the **Open Debug** button.*
+*Lab example from the Flow Designer playbook, showing the **Open Debug** button.*
 
 ## 1. Prepare the listener and alert space
 
-Use Node.js 22 or later. Set up the bot and alert space using [step 1 of the card notification guide](../#1-create-a-webex-bot-and-an-alert-space). Put the listener behind an HTTPS reverse proxy or tunnel on port 443 with a valid certificate. Forward the public `/webhooks/wxcc` path to `http://127.0.0.1:3000/webhooks/wxcc`. Preserve the request body and Webex CC headers through the proxy. [Receiving Contact Center webhooks](https://developer.webex.com/webex-contact-center/docs/receive-and-verify-contact-center-webhooks)
+Use Node.js 22 or later. Set up the bot and alert space using [step 1 of the Flow Designer playbook](../ivr-error-card-from-flow/README.md#1-create-a-webex-bot-and-an-alert-space). Put the listener behind an HTTPS reverse proxy or tunnel on port 443 with a valid certificate. Forward the public `/webhooks/wxcc` path to `http://127.0.0.1:3000/webhooks/wxcc`. Preserve the request body and Webex CC headers through the proxy. [Receiving Contact Center webhooks](https://developer.webex.com/webex-contact-center/docs/receive-and-verify-contact-center-webhooks)
 
 ## 2. Register a Webex Contact Center V2 subscription
 
@@ -62,4 +62,4 @@ The listener verifies the Webex CC signature against the original request body. 
 2. With the HTTPS endpoint and subscription configured, call a test number routed to a published flow and trigger a failure that emits `flow:error`.
 3. Open the alert in Webex and confirm that it shows the interaction ID, failed activity, and reason from the event. When **Open Debug** is present, open it after the call and confirm it shows the same interaction.
 
-Use the [Flow Designer HTTP Request option](../) or this webhook listener for the demo call so each test exercises a single alert path.
+Use the [Flow Designer playbook](../ivr-error-card-from-flow/) or this webhook listener for the demo call so each test exercises a single alert path.
