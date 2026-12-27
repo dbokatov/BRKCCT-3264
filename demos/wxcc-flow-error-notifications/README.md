@@ -2,6 +2,8 @@
 
 When an IVR flow fails, you want a message on your phone before you hear about it from an angry boss or see it on social media. This guide sends an Adaptive Card to a Webex space from your Webex Contact Center flow's error handler. The card identifies the flow and interaction, with an optional **Open Debug** button for the affected call.
 
+You can also send the alert outside the flow with the [Node.js webhook listener](webhook/). It uses the debug link included in the `flow:error` event.
+
 ![Example Webex alert card with call details and the Open Debug button](images/webex-alert-card.png)
 
 ## 1. Create a Webex bot and an alert space
