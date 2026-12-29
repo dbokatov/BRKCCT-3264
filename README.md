@@ -1,16 +1,22 @@
 # Cisco Live Webex Contact Center Flow Designer Demos
 
+> [!WARNING]
+> This Flow CI/CD automation example **is an unofficial community project. It is not a Cisco product** and is not supported by Cisco, Cisco TAC, or the authors. It comes with no warranty of any kind and no service-level commitment. There is no commitment to fix bugs or respond to issues.
+>
+> The example shows how customers can automate flow releases across multiple Webex Contact Center organizations or environments.
+
 Sample flows and playbooks for the Cisco Live Flow Designer session.
 
 ## Demos
 
 | Demo | What it shows |
 | --- | --- |
-| [Webex CC Flow CI/CD](demos/wxcc-flows-ci-cd/) | Edit a voice flow in VS Code, check it in a GitHub pull request, and promote the same commit through DEV and PROD demo tenants. |
+| [Webex CC Flow CI/CD](wxcc-flows-ci-cd/) | Review a Flow Designer or JSON change in GitHub, verify it in DEV, and promote the same reviewed flow to PROD after approval. |
 
-To run the demo in your own Webex Contact Center tenants, follow the [CI/CD setup guide](demos/wxcc-flows-ci-cd/docs/setup.md). Then follow [Author a flow in a third tenant and release it through Git](demos/wxcc-flows-ci-cd/README.md#author-a-flow-in-a-third-tenant-and-release-it-through-git) for Flow Designer, export, pull request, and deployment steps. To let GitHub Actions obtain an access token on each run, follow the [Webex OAuth 2.0 Integration guide](demos/wxcc-flows-ci-cd/README.md#use-a-webex-oauth-20-integration-with-github-actions).
-
-Use the [Python exporter guide](demos/wxcc-flows-ci-cd/README.md#export-and-open-a-draft-pr-with-python) to export a published flow and open a draft PR for the reviewed JSON.
+- [Get started](wxcc-flows-ci-cd/README.md#get-started) for the files to copy, GitHub variables and secrets, and first DEV and PROD test.
+- [Test or add a flow](wxcc-flows-ci-cd/README.md#test-or-add-a-flow) to open a PR manually or use the Python exporter with a before-and-after diagram.
+- [See the detailed workflow](wxcc-flows-ci-cd/README.md#detailed-workflow) for the path from PR checks to PROD approval.
+- [Configure automatic token refresh](wxcc-flows-ci-cd/docs/oauth.md) when you are ready to use a Webex OAuth 2.0 integration.
 
 ## Playbooks
 
