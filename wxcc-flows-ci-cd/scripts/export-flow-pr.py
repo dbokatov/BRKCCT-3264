@@ -19,7 +19,7 @@ from uuid import UUID, uuid4
 from flow_pr_diagrams import graph_diff
 
 
-DEMO = Path('demos/wxcc-flows-ci-cd')
+DEMO = Path('wxcc-flows-ci-cd')
 CATALOG = DEMO / 'flows'
 PROJECT_ID = '5e5c9ad6d61f870d6d778c1b'
 OBJECT_ID = re.compile(r'[0-9a-f]{24}', re.IGNORECASE)

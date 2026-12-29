@@ -4,9 +4,9 @@ import { appendFileSync, lstatSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
-const directory = 'demos/wxcc-flows-ci-cd/flows/';
-const previousDirectory = 'demos/flow-cicd/flows/';
+const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
+const directory = 'wxcc-flows-ci-cd/flows/';
+const historicalDirectories = ['demos/wxcc-flows-ci-cd/flows/', 'demos/flow-cicd/flows/'];
 const commitId = /^(?!0{40}$)[0-9a-f]{40}$/;
 
 export function requireValue(condition, message) {
@@ -82,8 +82,8 @@ export function createPlan(head, base, manualName) {
   }
 
   requireValue(commitId.test(base ?? ''), 'No previous commit is available for this event. Select one flow in a manual run.');
-  // Compare older base commits at their original path so the rename deploys nothing.
-  const previous = listFlows(base, [directory, previousDirectory]);
+  // Read older base commits at their original paths so moving the catalog alone does not deploy flows.
+  const previous = listFlows(base, [directory, ...historicalDirectories]);
   const flows = [];
   for (const [key, item] of current) {
     const original = previous.get(key);
